@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     public Vector2 moveInput;
     public float moveSpeed;
     public float maxSpeed;
+    public float rotateSpeed;
     public Transform cameraTransform;
     private Rigidbody playerRb;
    
@@ -23,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     {
         MovePlayer();
         SpeedControl();
+        RotatePlayer();
     }
 
     void MovePlayer()
@@ -38,5 +40,11 @@ public class PlayerMovement : MonoBehaviour
     void SpeedControl()
     {
         playerRb.linearVelocity = Vector3.ClampMagnitude(playerRb.linearVelocity, maxSpeed);
+    }
+
+    void RotatePlayer()
+    {
+        Vector3 torque = new Vector3(0, moveInput.x, 0);
+        playerRb.AddTorque(torque * rotateSpeed);
     }
 }
